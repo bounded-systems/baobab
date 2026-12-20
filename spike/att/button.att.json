@@ -4,7 +4,7 @@
     {
       "name": "button@brand",
       "digest": {
-        "sha256": "03bd1e8e99837e26031d8b3e5dfba673671f7a4cd5ea0d7739f289b21ca47e12"
+        "sha256": "7790e8ca86a043c82f2d0a8517220597c87373fddd181a805c9522fd501f5909"
       }
     }
   ],
@@ -12,18 +12,24 @@
   "predicate": {
     "materials": {
       "pinning": {
-        "repo": "bdelanghe/brand",
-        "commit": "2796ce547318909079bbb42093986efa809942f4",
-        "url": "https://raw.githubusercontent.com/bdelanghe/brand/2796ce547318909079bbb42093986efa809942f4/tokens/tokens.json"
+        "repo": "bounded-systems/brand",
+        "commit": "5483ae22c1cdb943024dd92b07cf159a7301da50",
+        "url": "https://raw.githubusercontent.com/bounded-systems/brand/5483ae22c1cdb943024dd92b07cf159a7301da50/tokens/tokens.json"
       },
       "tokens": {
+        "color.focus-ring": "#0C5A42",
         "color.forest": "#0C5A42",
+        "color.forest-hover": "#073D2C",
         "color.white": "#FFFFFF",
         "font.display": "Space Grotesk, sans-serif",
         "radius.radius-md": "12px",
-        "size.text-body": "15px"
+        "size.focus-ring-offset": "2px",
+        "size.focus-ring-width": "2px",
+        "size.text-body": "1rem",
+        "space.space-3": "12px",
+        "space.space-4": "16px"
       },
-      "template": "(t, p)=>`<button type=\"button\" style=\"` + `background:${t[\"color.forest\"]};color:${t[\"color.white\"]};border:0;` + `border-radius:${t[\"radius.radius-md\"]};font-family:${t[\"font.display\"]};` + `font-size:${t[\"size.text-body\"]};padding:10px 16px\">${p.label ?? \"\"}</button>`",
+      "template": "(t, p)=>`<style>` + `.baobab-button{background:${t[\"color.forest\"]};color:${t[\"color.white\"]};border:0;` + `border-radius:${t[\"radius.radius-md\"]};font-family:${t[\"font.display\"]};` + `font-size:${t[\"size.text-body\"]};padding:${t[\"space.space-3\"]} ${t[\"space.space-4\"]}}` + `.baobab-button:hover{background:${t[\"color.forest-hover\"]}}` + `.baobab-button:focus-visible{outline:${t[\"size.focus-ring-width\"]} solid ${t[\"color.focus-ring\"]};` + `outline-offset:${t[\"size.focus-ring-offset\"]}}` + `</style>` + `<button type=\"button\" class=\"baobab-button\">${p.label ?? \"\"}</button>`",
       "blessingEngine": "jsr:@bounded-systems/lone@^0.1"
     },
     "blessing": {

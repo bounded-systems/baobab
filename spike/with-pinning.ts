@@ -25,8 +25,8 @@ import { encodeHex } from "@std/encoding/hex";
 // ── the pinning ────────────────────────────────────────────────────────────
 // brand is baobab's exact pinning. Pinned by commit so the spike is deterministic;
 // the values are the *real* ones, not inlined. baobab itself ships zero defaults.
-const BRAND_REPO = "bdelanghe/brand";
-const BRAND_COMMIT = "2796ce547318909079bbb42093986efa809942f4";
+const BRAND_REPO = "bounded-systems/brand";
+const BRAND_COMMIT = "5483ae22c1cdb943024dd92b07cf159a7301da50";
 const BRAND_TOKENS_URL =
   `https://raw.githubusercontent.com/${BRAND_REPO}/${BRAND_COMMIT}/tokens/tokens.json`;
 
@@ -99,6 +99,10 @@ function flatten(root: Json): Tokens {
 // Each is structure-only: a pure (tokens, props) -> html that *slots* brand tokens.
 // `bless` is the element lone judges. `good` props bless clean; `bad` breaks one a11y
 // affordance so the blessing — and the address — flips.
+// Each template emits a class plus a scoped <style> block, never an inline style="":
+// an inline style cannot express :hover, :focus or :focus-visible. Every value in the
+// block, the state rules included, is a token slot (brand supplies the state tokens), so
+// baobab still holds no values. The block is part of the rendered markup, so it is hashed.
 type Props = Record<string, unknown>;
 type Template = (t: Tokens, p: Props) => string;
 interface Component {
@@ -117,14 +121,23 @@ const components: Component[] = [
     bless: "button",
     bumpToken: "radius.radius-md",
     template: (t, p) =>
-      `<button type="button" style="` +
-      `background:${t["color.forest"]};color:${t["color.white"]};border:0;` +
+      `<style>` +
+      `.baobab-button{background:${t["color.forest"]};color:${
+        t["color.white"]
+      };border:0;` +
       `border-radius:${t["radius.radius-md"]};font-family:${
         t["font.display"]
       };` +
-      `font-size:${t["size.text-body"]};padding:10px 16px">${
-        p.label ?? ""
-      }</button>`,
+      `font-size:${t["size.text-body"]};padding:${t["space.space-3"]} ${
+        t["space.space-4"]
+      }}` +
+      `.baobab-button:hover{background:${t["color.forest-hover"]}}` +
+      `.baobab-button:focus-visible{outline:${
+        t["size.focus-ring-width"]
+      } solid ${t["color.focus-ring"]};` +
+      `outline-offset:${t["size.focus-ring-offset"]}}` +
+      `</style>` +
+      `<button type="button" class="baobab-button">${p.label ?? ""}</button>`,
     good: { label: "Search" },
     bad: { label: "" }, // no visible text → unnamed button
     badNote: "label dropped",
@@ -134,15 +147,27 @@ const components: Component[] = [
     bless: "a",
     bumpToken: "color.forest",
     template: (t, p) =>
-      `<a href="${p.href ?? "#"}" style="` +
-      `color:${t["color.forest"]};border:1px solid ${t["color.line"]};` +
+      `<style>` +
+      `.baobab-link-button{color:${t["color.forest"]};border:${
+        t["space.space-px"]
+      } solid ${t["color.line"]};` +
       `border-radius:${t["radius.radius-md"]};font-family:${
         t["font.display"]
       };` +
-      `font-size:${
-        t["size.text-body"]
-      };padding:10px 16px;text-decoration:none">` +
-      `${p.label ?? ""}</a>`,
+      `font-size:${t["size.text-body"]};padding:${t["space.space-3"]} ${
+        t["space.space-4"]
+      };` +
+      `text-decoration:none}` +
+      `.baobab-link-button:hover{background:${t["color.forest-tint"]};` +
+      `border-color:${t["color.forest"]}}` +
+      `.baobab-link-button:focus-visible{outline:${
+        t["size.focus-ring-width"]
+      } solid ${t["color.focus-ring"]};` +
+      `outline-offset:${t["size.focus-ring-offset"]}}` +
+      `</style>` +
+      `<a class="baobab-link-button" href="${p.href ?? "#"}">${
+        p.label ?? ""
+      }</a>`,
     good: { label: "View profile", href: "/me" },
     bad: { label: "", href: "/me" }, // no link text → unnamed link
     badNote: "link text dropped",
@@ -152,18 +177,31 @@ const components: Component[] = [
     bless: "div", // the field wrapper: lone resolves <label for> within the subtree
     bumpToken: "radius.radius-md",
     template: (t, p) =>
-      `<div style="font-family:${t["font.display"]}">` +
-      `<label for="${p.id}" style="color:${t["color.ink-mono"]};` +
-      `font-size:${t["size.text-label"]}">${p.labelText ?? ""}</label>` +
+      `<style>` +
+      `.baobab-labeled-input{font-family:${t["font.display"]}}` +
+      `.baobab-labeled-input label{color:${t["color.ink-mono"]};` +
+      `font-size:${t["size.text-label"]}}` +
+      `.baobab-labeled-input input{border:${t["space.space-px"]} solid ${
+        t["color.line"]
+      };` +
+      `border-radius:${t["radius.radius-md"]};color:${t["color.ink"]};` +
+      `font-size:${t["size.text-body"]};padding:${t["space.space-2"]} ${
+        t["space.space-3"]
+      }}` +
+      `.baobab-labeled-input input:hover{border-color:${
+        t["color.forest-soft"]
+      }}` +
+      `.baobab-labeled-input input:focus{border-color:${t["color.forest"]}}` +
+      `.baobab-labeled-input input:focus-visible{outline:${
+        t["size.focus-ring-width"]
+      } solid ${t["color.focus-ring"]};` +
+      `outline-offset:${t["size.focus-ring-offset"]}}` +
+      `</style>` +
+      `<div class="baobab-labeled-input">` +
+      `<label for="${p.id}">${p.labelText ?? ""}</label>` +
       `<input${p.associate ? ` id="${p.id}"` : ``} type="${
         p.type ?? "text"
-      }" style="` +
-      `border:1px solid ${t["color.line"]};border-radius:${
-        t["radius.radius-md"]
-      };` +
-      `color:${t["color.ink"]};font-size:${
-        t["size.text-body"]
-      };padding:8px 10px"></div>`,
+      }"></div>`,
     good: { id: "email", labelText: "Email", type: "email", associate: true },
     bad: { id: "email", labelText: "Email", type: "email", associate: false }, // for/id broken
     badNote: "label association broken",

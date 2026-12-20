@@ -113,3 +113,40 @@ Deno.test("blessing-sensitive across a second component (link-button)", async ()
   assert(!bad.blessed, "unnamed link does not bless");
   assertNotEquals(good.sha, bad.sha);
 });
+
+// The interaction-state shape: a class plus a scoped <style> block. An inline style=""
+// cannot express :hover or :focus-visible, so the states live in the block, and every
+// value in it is a token slot. The block is rendered markup, so it is hashed.
+const stateTokens: Tokens = {
+  ...tokens,
+  "color.fg-hover": "#073D2C",
+  "color.focus-ring": "#0C5A42",
+  "size.focus-ring-width": "2px",
+  "size.focus-ring-offset": "2px",
+};
+const statefulButton: Template = (t, p) =>
+  `<style>.b{color:${t["color.fg"]}}` +
+  `.b:hover{color:${t["color.fg-hover"]}}` +
+  `.b:focus-visible{outline:${t["size.focus-ring-width"]} solid ${
+    t["color.focus-ring"]
+  };outline-offset:${t["size.focus-ring-offset"]}}</style>` +
+  `<button type="button" class="b">${p.label ?? ""}</button>`;
+
+Deno.test("a scoped <style> block: default bless skips it and blesses the control", async () => {
+  const a = await address(stateTokens, statefulButton, { label: "Search" });
+  assert(a.blessed, "the button after the style block blesses");
+  const bad = await address(stateTokens, statefulButton, {});
+  assert(!bad.blessed, "the unnamed button after the style block does not");
+});
+
+Deno.test("state tokens are slotted and hashed — bumping the focus ring moves the address", async () => {
+  const a = await address(stateTokens, statefulButton, { label: "Search" });
+  assertEquals(a.used["color.focus-ring"], "#0C5A42");
+  assertEquals(a.used["color.fg-hover"], "#073D2C");
+  const b = await address(
+    { ...stateTokens, "color.focus-ring": "#16221C" },
+    statefulButton,
+    { label: "Search" },
+  );
+  assertNotEquals(a.sha, b.sha);
+});

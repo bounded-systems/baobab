@@ -4,7 +4,7 @@
     {
       "name": "link-button@brand",
       "digest": {
-        "sha256": "8f28ed3890c8c491cbb24a8cd5412f9f677e85ee930143bce1bd8bf17688296d"
+        "sha256": "e817484bb73b1ef4b1b090f7ffff24a6df89a9875ab8ef0e8f2ffeac6f8419d0"
       }
     }
   ],
@@ -12,18 +12,25 @@
   "predicate": {
     "materials": {
       "pinning": {
-        "repo": "bdelanghe/brand",
-        "commit": "2796ce547318909079bbb42093986efa809942f4",
-        "url": "https://raw.githubusercontent.com/bdelanghe/brand/2796ce547318909079bbb42093986efa809942f4/tokens/tokens.json"
+        "repo": "bounded-systems/brand",
+        "commit": "5483ae22c1cdb943024dd92b07cf159a7301da50",
+        "url": "https://raw.githubusercontent.com/bounded-systems/brand/5483ae22c1cdb943024dd92b07cf159a7301da50/tokens/tokens.json"
       },
       "tokens": {
+        "color.focus-ring": "#0C5A42",
         "color.forest": "#0C5A42",
-        "color.line": "#E4E0D4",
+        "color.forest-tint": "#E2EBE6",
+        "color.line": "#888374",
         "font.display": "Space Grotesk, sans-serif",
         "radius.radius-md": "12px",
-        "size.text-body": "15px"
+        "size.focus-ring-offset": "2px",
+        "size.focus-ring-width": "2px",
+        "size.text-body": "1rem",
+        "space.space-3": "12px",
+        "space.space-4": "16px",
+        "space.space-px": "1px"
       },
-      "template": "(t, p)=>`<a href=\"${p.href ?? \"#\"}\" style=\"` + `color:${t[\"color.forest\"]};border:1px solid ${t[\"color.line\"]};` + `border-radius:${t[\"radius.radius-md\"]};font-family:${t[\"font.display\"]};` + `font-size:${t[\"size.text-body\"]};padding:10px 16px;text-decoration:none\">` + `${p.label ?? \"\"}</a>`",
+      "template": "(t, p)=>`<style>` + `.baobab-link-button{color:${t[\"color.forest\"]};border:${t[\"space.space-px\"]} solid ${t[\"color.line\"]};` + `border-radius:${t[\"radius.radius-md\"]};font-family:${t[\"font.display\"]};` + `font-size:${t[\"size.text-body\"]};padding:${t[\"space.space-3\"]} ${t[\"space.space-4\"]};` + `text-decoration:none}` + `.baobab-link-button:hover{background:${t[\"color.forest-tint\"]};` + `border-color:${t[\"color.forest\"]}}` + `.baobab-link-button:focus-visible{outline:${t[\"size.focus-ring-width\"]} solid ${t[\"color.focus-ring\"]};` + `outline-offset:${t[\"size.focus-ring-offset\"]}}` + `</style>` + `<a class=\"baobab-link-button\" href=\"${p.href ?? \"#\"}\">${p.label ?? \"\"}</a>`",
       "blessingEngine": "jsr:@bounded-systems/lone@^0.1"
     },
     "blessing": {
