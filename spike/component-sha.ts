@@ -29,7 +29,7 @@ type Template = (t: Tokens, p: Props) => string;
 // value in it is a token slot. The block is part of the rendered markup, so it is hashed.
 const button: Template = (t, p) =>
   `<style>` +
-  `.baobab-button{border-radius:${t["radius.md"]};min-inline-size:${t["size.touch"]};color:${t["color.fg"]}}` +
+  `.baobab-button{border:${t["size.hairline"]} solid ${t["color.hairline"]};border-radius:${t["radius.md"]};min-inline-size:${t["size.touch"]};color:${t["color.fg"]}}` +
   `.baobab-button:hover{color:${t["color.fg-hover"]}}` +
   `.baobab-button:focus-visible{outline:${t["size.focus-ring-width"]} solid ${t["color.focus-ring"]};` +
   `outline-offset:${t["size.focus-ring-offset"]}}` +
@@ -66,9 +66,11 @@ const tokens: Tokens = {
   "color.fg": "#0C5A42",
   "color.fg-hover": "#073D2C",
   "color.focus-ring": "#0C5A42",
+  "color.hairline": "rgb(22 34 28 / 0.55)",
   "radius.md": "8px",
   "size.focus-ring-offset": "2px",
   "size.focus-ring-width": "2px",
+  "size.hairline": "1px",
   "size.touch": "44px",
 };
 

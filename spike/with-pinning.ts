@@ -26,7 +26,7 @@ import { encodeHex } from "@std/encoding/hex";
 // brand is baobab's exact pinning. Pinned by commit so the spike is deterministic;
 // the values are the *real* ones, not inlined. baobab itself ships zero defaults.
 const BRAND_REPO = "bounded-systems/brand";
-const BRAND_COMMIT = "5483ae22c1cdb943024dd92b07cf159a7301da50";
+const BRAND_COMMIT = "ceb2dc1e68626e5d424a32db885321de046a3ea7";
 const BRAND_TOKENS_URL =
   `https://raw.githubusercontent.com/${BRAND_REPO}/${BRAND_COMMIT}/tokens/tokens.json`;
 
@@ -124,7 +124,7 @@ const components: Component[] = [
       `<style>` +
       `.baobab-button{background:${t["color.forest"]};color:${
         t["color.white"]
-      };border:0;` +
+      };border:${t["space.space-px"]} solid ${t["color.hairline"]};` +
       `border-radius:${t["radius.radius-md"]};font-family:${
         t["font.display"]
       };` +
@@ -150,7 +150,7 @@ const components: Component[] = [
       `<style>` +
       `.baobab-link-button{color:${t["color.forest"]};border:${
         t["space.space-px"]
-      } solid ${t["color.line"]};` +
+      } solid ${t["color.hairline"]};` +
       `border-radius:${t["radius.radius-md"]};font-family:${
         t["font.display"]
       };` +
@@ -158,7 +158,7 @@ const components: Component[] = [
         t["space.space-4"]
       };` +
       `text-decoration:none}` +
-      `.baobab-link-button:hover{background:${t["color.forest-tint"]};` +
+      `.baobab-link-button:hover{color:${t["color.forest-hover"]};` +
       `border-color:${t["color.forest"]}}` +
       `.baobab-link-button:focus-visible{outline:${
         t["size.focus-ring-width"]
@@ -182,7 +182,7 @@ const components: Component[] = [
       `.baobab-labeled-input label{color:${t["color.ink-mono"]};` +
       `font-size:${t["size.text-label"]}}` +
       `.baobab-labeled-input input{border:${t["space.space-px"]} solid ${
-        t["color.line"]
+        t["color.hairline"]
       };` +
       `border-radius:${t["radius.radius-md"]};color:${t["color.ink"]};` +
       `font-size:${t["size.text-body"]};padding:${t["space.space-2"]} ${

@@ -4,7 +4,7 @@
     {
       "name": "link-button@brand",
       "digest": {
-        "sha256": "e817484bb73b1ef4b1b090f7ffff24a6df89a9875ab8ef0e8f2ffeac6f8419d0"
+        "sha256": "02236a10da298ba6e3447aac5565700e9cf7c1230d8f5edc3b84b01ff3db6bdd"
       }
     }
   ],
@@ -13,14 +13,14 @@
     "materials": {
       "pinning": {
         "repo": "bounded-systems/brand",
-        "commit": "5483ae22c1cdb943024dd92b07cf159a7301da50",
-        "url": "https://raw.githubusercontent.com/bounded-systems/brand/5483ae22c1cdb943024dd92b07cf159a7301da50/tokens/tokens.json"
+        "commit": "ceb2dc1e68626e5d424a32db885321de046a3ea7",
+        "url": "https://raw.githubusercontent.com/bounded-systems/brand/ceb2dc1e68626e5d424a32db885321de046a3ea7/tokens/tokens.json"
       },
       "tokens": {
         "color.focus-ring": "#0C5A42",
         "color.forest": "#0C5A42",
-        "color.forest-tint": "#E2EBE6",
-        "color.line": "#888374",
+        "color.forest-hover": "#073D2C",
+        "color.hairline": "rgb(22 34 28 / 0.55)",
         "font.display": "Space Grotesk, sans-serif",
         "radius.radius-md": "12px",
         "size.focus-ring-offset": "2px",
@@ -30,7 +30,7 @@
         "space.space-4": "16px",
         "space.space-px": "1px"
       },
-      "template": "(t, p)=>`<style>` + `.baobab-link-button{color:${t[\"color.forest\"]};border:${t[\"space.space-px\"]} solid ${t[\"color.line\"]};` + `border-radius:${t[\"radius.radius-md\"]};font-family:${t[\"font.display\"]};` + `font-size:${t[\"size.text-body\"]};padding:${t[\"space.space-3\"]} ${t[\"space.space-4\"]};` + `text-decoration:none}` + `.baobab-link-button:hover{background:${t[\"color.forest-tint\"]};` + `border-color:${t[\"color.forest\"]}}` + `.baobab-link-button:focus-visible{outline:${t[\"size.focus-ring-width\"]} solid ${t[\"color.focus-ring\"]};` + `outline-offset:${t[\"size.focus-ring-offset\"]}}` + `</style>` + `<a class=\"baobab-link-button\" href=\"${p.href ?? \"#\"}\">${p.label ?? \"\"}</a>`",
+      "template": "(t, p)=>`<style>` + `.baobab-link-button{color:${t[\"color.forest\"]};border:${t[\"space.space-px\"]} solid ${t[\"color.hairline\"]};` + `border-radius:${t[\"radius.radius-md\"]};font-family:${t[\"font.display\"]};` + `font-size:${t[\"size.text-body\"]};padding:${t[\"space.space-3\"]} ${t[\"space.space-4\"]};` + `text-decoration:none}` + `.baobab-link-button:hover{color:${t[\"color.forest-hover\"]};` + `border-color:${t[\"color.forest\"]}}` + `.baobab-link-button:focus-visible{outline:${t[\"size.focus-ring-width\"]} solid ${t[\"color.focus-ring\"]};` + `outline-offset:${t[\"size.focus-ring-offset\"]}}` + `</style>` + `<a class=\"baobab-link-button\" href=\"${p.href ?? \"#\"}\">${p.label ?? \"\"}</a>`",
       "blessingEngine": "jsr:@bounded-systems/lone@^0.1"
     },
     "blessing": {
