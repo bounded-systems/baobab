@@ -3,6 +3,7 @@
 import { assert, assertEquals } from "@std/assert";
 import {
   address,
+  type DesignCheck,
   makeStatement,
   type Template,
   type Tokens,
@@ -55,4 +56,45 @@ Deno.test("serializes to stable JSON", async () => {
   const a = await address(tokens, button, { label: "Search" }, "button");
   const json = JSON.stringify(makeStatement("button@brand", a));
   assert(json.includes(a.sha));
+});
+
+const designCheck: DesignCheck = {
+  engine: "impeccable@0.1.51",
+  engineDigest: {
+    sha256: "4259718ccdbf4152b70dc0fada0e7242479046fc579e5fb3f8f7841db373e1f4",
+  },
+  rulesDigest: { sha256: "0".repeat(64) },
+  findings: [],
+  clean: true,
+};
+
+Deno.test("records an optional designCheck verdict next to the blessing", async () => {
+  const a = await address(tokens, button, { label: "Search" }, "button");
+  const stmt = makeStatement("button@brand", a, undefined, designCheck);
+  assertEquals(stmt.predicate.designCheck, designCheck);
+  assertEquals(stmt.predicate.blessing.blessed, true);
+});
+
+Deno.test("omits the designCheck key when none is supplied", async () => {
+  const a = await address(tokens, button, { label: "Search" }, "button");
+  const stmt = makeStatement("button@brand", a);
+  assertEquals("designCheck" in stmt.predicate, false);
+});
+
+Deno.test("designCheck is not hashed into the address (v0)", async () => {
+  const a = await address(tokens, button, { label: "Search" }, "button");
+  const clean = makeStatement("button@brand", a, undefined, designCheck);
+  const dirty = makeStatement("button@brand", a, undefined, {
+    ...designCheck,
+    findings: [{
+      rule: "flat-type-hierarchy",
+      category: "slop",
+      severity: "warning",
+    }],
+    clean: false,
+  });
+  const none = makeStatement("button@brand", a);
+  assertEquals(clean.subject[0].digest.sha256, a.sha);
+  assertEquals(dirty.subject[0].digest.sha256, a.sha);
+  assertEquals(none.subject[0].digest.sha256, a.sha);
 });
