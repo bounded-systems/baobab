@@ -52,6 +52,41 @@ export type { Tokens } from "./tokens.ts";
 export { checkContrast, contrastRatio, relativeLuminance } from "./contrast.ts";
 export type { ContrastPair, ContrastResult } from "./contrast.ts";
 
+export {
+  colourLiterals,
+  generate,
+  graphic,
+  GRAPHIC_FORCED_COLORS_CSS,
+  isPaintRole,
+  PAINT_ROLES,
+  paintVar,
+  proveSpec,
+  renderParts,
+  rolesOf,
+  typesOf,
+  typeVar,
+  viewBox,
+} from "./graphic.ts";
+export type {
+  CirclePart,
+  GraphicOptions,
+  GraphicSpec,
+  Grid,
+  NestedPart,
+  PaintRole,
+  Part,
+  PathCommand,
+  PathPart,
+  RectPart,
+  RoleTokenMap,
+  TextPart,
+  TokenRef,
+  TypeTokenMap,
+} from "./graphic.ts";
+
+export { lintAsset, lintSource, lintSpecs } from "./svglint.ts";
+export type { LintFinding } from "./svglint.ts";
+
 export { BLESSING_ENGINE, makeStatement } from "./attestation.ts";
 export type {
   ComponentMaterials,

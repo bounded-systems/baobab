@@ -1,0 +1,5 @@
+<svg data-graphic="mark" xmlns="http://www.w3.org/2000/svg" id="mark" viewBox="0 0 100 100" fill="none" role="img" aria-labelledby="mark--title">
+  <title id="mark--title">Bounded Systems</title>
+  <path id="mark--door" data-paint="accent" d="M57.5 81 L65 81 A16 16 0 0 0 81 65 L81 35 A16 16 0 0 0 65 19 L35 19 A16 16 0 0 0 19 35 L19 65 A16 16 0 0 0 35 81 L42.5 81" stroke-width="6.5" stroke-linecap="butt" stroke-linejoin="round" style="stroke:var(--graphic-paint-accent, currentColor)"/>
+  <rect id="mark--key" data-paint="accent" x="44" y="51" width="12" height="12" rx="2.5" style="fill:var(--graphic-paint-accent, currentColor)"/>
+</svg>

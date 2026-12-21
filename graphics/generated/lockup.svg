@@ -1,0 +1,10 @@
+<svg data-graphic="lockup" xmlns="http://www.w3.org/2000/svg" id="lockup" viewBox="0 0 1200 630" fill="none" role="img" aria-labelledby="lockup--title">
+  <title id="lockup--title">Bounded Systems — bounded authority for AI agents, drawn at the door.</title>
+  <g id="lockup--mark" transform="translate(96 195) scale(2.4)">
+    <path id="lockup--mark--door" data-paint="accent" d="M57.5 81 L65 81 A16 16 0 0 0 81 65 L81 35 A16 16 0 0 0 65 19 L35 19 A16 16 0 0 0 19 35 L19 65 A16 16 0 0 0 35 81 L42.5 81" stroke-width="6.5" stroke-linecap="butt" stroke-linejoin="round" style="stroke:var(--graphic-paint-accent, currentColor)"/>
+    <rect id="lockup--mark--key" data-paint="accent" x="44" y="51" width="12" height="12" rx="2.5" style="fill:var(--graphic-paint-accent, currentColor)"/>
+  </g>
+  <text id="lockup--label" data-paint="muted" data-type="label" x="400" y="262" font-size="20" style="fill:var(--graphic-paint-muted, currentColor);font-family:var(--graphic-type-label-family);font-weight:var(--graphic-type-label-weight);letter-spacing:var(--graphic-type-label-tracking, normal)">BOUNDED SYSTEMS · BRAND</text>
+  <text id="lockup--name" data-paint="ink" data-type="title" x="398" y="346" font-size="86" style="fill:var(--graphic-paint-ink, currentColor);font-family:var(--graphic-type-title-family);font-weight:var(--graphic-type-title-weight);letter-spacing:var(--graphic-type-title-tracking, normal)">Bounded Systems</text>
+  <text id="lockup--line" data-paint="muted" data-type="body" x="400" y="404" font-size="30" style="fill:var(--graphic-paint-muted, currentColor);font-family:var(--graphic-type-body-family);font-weight:var(--graphic-type-body-weight);letter-spacing:var(--graphic-type-body-tracking, normal)">Bounded authority for AI agents — drawn at the door.</text>
+</svg>

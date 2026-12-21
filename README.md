@@ -151,6 +151,33 @@ token paths pair up and what WCAG ratio each must clear:
 - **0.3 — contract layer**: per-component `Blessed<T>` specs as declared contracts, so a
   component declares the accessibility shape it must meet, not just the verdict it got.
 
+## Graphics: every SVG is generated (draft)
+
+A graphic is a **spec**: shapes on a grid, in integer grid units, each painted part naming
+a paint **role** (`ink` · `accent` · `muted` · `line`), never a colour. Stroke widths and
+radii are named tokens of the spec. baobab owns the structure and the derivation; a
+pinning (brand) owns the role → token map and the token values.
+
+- `generate(spec)` → SVG, pure and deterministic. Each painted part carries
+  `data-paint="<role>"` and reads `var(--graphic-paint-<role>, currentColor)`; node ids are
+  `<asset>--<part>`; the root is `role="img"` named by its `<title>`.
+- `graphic(spec, { size, label | decorative, embed: "inline" | "use" | "mask", roles, types? })`
+  → markup bound to the pinning's tokens, with a forced-colors block (ink/line → CanvasText,
+  accent → AccentColor or LinkText, muted → GrayText). A labelled Graphic blesses clean
+  through lone.
+- `proveSpec(spec)` checks every coordinate is on the grid, every stroke and radius is a
+  token, every paint is a role, and no field holds a literal colour.
+
+| task | what it does |
+| --- | --- |
+| `deno task graphics` | write `graphics/generated/*.svg` from `graphics/assets.ts` |
+| `deno task graphics:check` | regenerate in memory and byte-compare; a hand-edited SVG fails |
+| `deno task svglint` | fail on a raw svg tag outside Graphic, an img with an .svg src, a url() to an .svg, and any literal colour or non-role paint in a spec or asset |
+| `deno task graphics:diff <out>` | rasterize brand's originals and the generated assets with resvg and compare pixels |
+
+`graphics/` (the door mark and lockup, migrated from brand) is excluded from the published
+package: the specs are brand's assets, kept here while the abstraction settles.
+
 ## Status
 
 0.2 — component addressing utilities + token-level contrast contract (published to JSR).

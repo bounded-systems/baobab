@@ -4,7 +4,9 @@
   "license": "MIT",
   "exports": {
     ".": "./src/mod.ts",
-    "./cli/check-contrast": "./cli/check-contrast.ts"
+    "./cli/check-contrast": "./cli/check-contrast.ts",
+    "./cli/graphics": "./cli/graphics.ts",
+    "./cli/svglint": "./cli/svglint.ts"
   },
   "imports": {
     "@bounded-systems/lone": "jsr:@bounded-systems/lone@^0.8.0",
@@ -15,6 +17,7 @@
   "publish": {
     "exclude": [
       "spike",
+      "graphics",
       "tests",
       "docs",
       ".github",
@@ -22,12 +25,19 @@
       "**/*.att.json"
     ]
   },
+  "fmt": {
+    "exclude": ["graphics/generated"]
+  },
   "tasks": {
     "test": "deno test --allow-net --allow-read --allow-write --allow-run --fail-fast tests",
-    "fmt": "deno fmt src tests cli",
-    "lint": "deno lint src tests cli",
-    "check": "deno check src tests cli",
-    "ci": "deno fmt --check src tests cli && deno lint src tests cli && deno check src tests cli && deno test --allow-net --allow-read --allow-write --allow-run --fail-fast tests",
+    "fmt": "deno fmt src tests cli graphics",
+    "lint": "deno lint src tests cli graphics",
+    "check": "deno check src tests cli graphics",
+    "graphics": "deno run --allow-read --allow-write=graphics/generated cli/graphics.ts graphics/assets.ts graphics/generated",
+    "graphics:check": "deno run --allow-read cli/graphics.ts --check graphics/assets.ts graphics/generated",
+    "graphics:diff": "deno run --allow-read --allow-write --allow-run=resvg graphics/visual-diff.ts",
+    "svglint": "deno run --allow-read cli/svglint.ts src cli graphics",
+    "ci": "deno fmt --check src tests cli graphics && deno lint src tests cli graphics && deno check src tests cli graphics && deno task graphics:check && deno task svglint && deno test --allow-net --allow-read --allow-write --allow-run --fail-fast tests",
     "spike": "deno run --allow-net --allow-read --allow-write=spike spike/component-sha.ts",
     "spike:pinning": "deno run --allow-net --allow-read --allow-write=spike spike/with-pinning.ts"
   }
