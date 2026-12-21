@@ -23,7 +23,7 @@ import {
   type TypeTokenMap,
 } from "../src/mod.ts";
 import { lintAsset } from "../src/svglint.ts";
-import { run } from "../cli/graphics.ts";
+import { run, stripManifest } from "../cli/graphics.ts";
 import { assets } from "../graphics/assets.ts";
 import { mark } from "../graphics/mark.graphic.ts";
 import { lockup } from "../graphics/lockup.graphic.ts";
@@ -172,6 +172,35 @@ Deno.test("--check: a hand-edited generated SVG fails", async () => {
       "lockup.svg": "ok",
       "stray.svg": "stray",
     });
+  } finally {
+    await Deno.remove(dir, { recursive: true });
+  }
+});
+
+// A real C2PA-signed mark (c2patool 0.27.4, a throwaway TEST ONLY cert; no key committed),
+// manifest embedded per C2PA 2.2 A.3.3. Regenerate it with the c2pa lane if the mark changes.
+const SIGNED_MARK = await Deno.readTextFile(
+  new URL("./fixtures/c2pa/mark.signed.svg", import.meta.url),
+);
+
+Deno.test("--check: stripManifest(signed) is the generator's exact bytes", () => {
+  assert(SIGNED_MARK.includes("<c2pa:manifest>"));
+  assertEquals(stripManifest(SIGNED_MARK), generate(mark));
+});
+
+Deno.test("--check: a signed asset passes; a signed then edited asset fails", async () => {
+  const dir = await Deno.makeTempDir();
+  try {
+    await run(assets, dir, true);
+    const file = `${dir}/mark.svg`;
+    await Deno.writeTextFile(file, SIGNED_MARK);
+    assertEquals(
+      (await run(assets, dir, false)).map((r) => r.status),
+      ["ok", "ok"],
+    );
+    await Deno.writeTextFile(file, SIGNED_MARK.replace('rx="2.5"', 'rx="2.6"'));
+    const status = (await run(assets, dir, false)).find((r) => r.file === file);
+    assertEquals(status?.status, "changed");
   } finally {
     await Deno.remove(dir, { recursive: true });
   }

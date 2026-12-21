@@ -8,8 +8,22 @@
 // memory and byte-compared with the committed file, so a hand-edited SVG fails (the same
 // discipline as a tokens.css drift check). Exits 1 on drift, a missing file, or a stray
 // .svg in <out-dir> that no spec generates.
+//
+// A committed asset may carry a C2PA manifest (Content Credentials, embedded per C2PA 2.2
+// A.3.3 as svg/metadata/c2pa:manifest). The check strips it before the byte compare, so a
+// signed asset still equals its generator output: stripManifest(sign(x)) === x. Whether the
+// manifest itself verifies is the c2pa check's job, not this one.
 
 import { generate, type GraphicSpec } from "../src/graphic.ts";
+
+const MANIFEST_EL =
+  /<metadata><c2pa:manifest>[A-Za-z0-9+/=\s]*<\/c2pa:manifest><\/metadata>/;
+const MANIFEST_NS = ' xmlns:c2pa="http://c2pa.org/manifest"';
+
+/** The generator's bytes: `svg` with an embedded C2PA manifest and its namespace removed. */
+export function stripManifest(svg: string): string {
+  return svg.replace(MANIFEST_EL, "").replace(MANIFEST_NS, "");
+}
 
 /** One asset's drift status. */
 export interface Drift {
@@ -45,7 +59,7 @@ export async function run(
       file,
       status: committed === undefined
         ? "missing"
-        : committed === svg
+        : stripManifest(committed) === svg
         ? "ok"
         : "changed",
     });
