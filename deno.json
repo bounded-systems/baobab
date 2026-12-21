@@ -7,7 +7,7 @@
     "./cli/check-contrast": "./cli/check-contrast.ts"
   },
   "imports": {
-    "@bounded-systems/lone": "jsr:@bounded-systems/lone@^0.6.0",
+    "@bounded-systems/lone": "jsr:@bounded-systems/lone@^0.8.0",
     "linkedom": "npm:linkedom@0.15.3",
     "@std/encoding": "jsr:@std/encoding@^1",
     "@std/assert": "jsr:@std/assert@^1"
