@@ -26,7 +26,7 @@
     ]
   },
   "fmt": {
-    "exclude": ["graphics/generated"]
+    "exclude": ["graphics/generated", "tests/fixtures/c2pa"]
   },
   "tasks": {
     "test": "deno test --allow-net --allow-read --allow-write --allow-run --fail-fast tests",
