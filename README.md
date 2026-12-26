@@ -145,7 +145,7 @@ token paths pair up and what WCAG ratio each must clear:
 
 ### Roadmap
 
-- **0.1 — addressing utilities** (this release): the core `address()` + tokens + in-toto.
+- **0.1 — addressing utilities**: the core `address()` + tokens + in-toto.
 - **0.2 — component framework**: a first-class `Component` (template + bless target +
   token contract), component-set addressing, and the brand pinning as a consumable.
 - **0.3 — contract layer**: per-component `Blessed<T>` specs as declared contracts, so a
