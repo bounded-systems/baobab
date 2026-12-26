@@ -38,3 +38,32 @@
    THIS repo only — no org-level `[settings]`/`[org]` changes, no cross-repo
    work.
 <!-- bounded-systems-org:end -->
+
+## Values only in brand
+
+baobab holds structure: templates, addressing and attestation. It holds no values.
+Every color, font, size, space and radius comes from the brand pinning
+(`bounded-systems/brand` tokens). When a check flags a value, fix it in brand.
+Never inline a value in a template or a test fixture to make a check pass.
+
+## Design tells to avoid
+
+Agent-facing; this is not public copy. Under `.claude/settings.json`, a `PostToolUse` hook
+runs `tools/design-check.sh` (Impeccable `detect`, pinned engine, advisory) after an
+Edit or Write to a `*.css` or `*.html` file. It reports findings as
+**rule ← token → where to fix**, and in baobab "where" is always brand. It never
+proposes a value here and it never blocks.
+
+- Avoid these: an eyebrow chip or kicker above a hero h1; a hero followed by three cards;
+  cream or indigo defaults; one radius everywhere; emoji as icons; focus, hover, active
+  and disabled states that were never designed.
+- Interaction states are a known gap. Templates are inline `style=""` strings, so they
+  cannot express `:hover`, `:focus-visible`, `:active` or `:disabled`. Track that as a
+  structural issue, and do not work around it per component.
+- Every flag is a fix (Bobby, 2026-12-20). Keep no ignore lists, baselines or
+  allowlists. Note a suspected false positive in the PR, then fix it in brand anyway.
+- The statement's optional `designCheck` field records the verdict, unfiltered. It is
+  advisory and is not part of the address (v0).
+- lone stays the accessibility authority. Where the two overlap, lone wins.
+- Never rewrite public copy to make a detector pass.
+- Design: `~/.lobby/ops/decisions/DESIGN-design-tell-loop-baobab-2026-12-20.md`.
