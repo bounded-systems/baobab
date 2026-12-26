@@ -4,7 +4,7 @@
     {
       "name": "button@search",
       "digest": {
-        "sha256": "b213a242484bdd230fa8e517b495b255568589f2c1cf0202a268b419fac48bfd"
+        "sha256": "b32fbaaf97bb64fc92181b611fa1cca850e4093b14997441935e83d7fb0813cb"
       }
     }
   ],
@@ -13,10 +13,16 @@
     "materials": {
       "tokens": {
         "color.fg": "#0C5A42",
+        "color.fg-hover": "#073D2C",
+        "color.focus-ring": "#0C5A42",
+        "color.hairline": "rgb(22 34 28 / 0.55)",
         "radius.md": "8px",
+        "size.focus-ring-offset": "2px",
+        "size.focus-ring-width": "2px",
+        "size.hairline": "1px",
         "size.touch": "44px"
       },
-      "template": "(t, p)=>`<button type=\"button\"` + ` style=\"border-radius:${t[\"radius.md\"]};min-inline-size:${t[\"size.touch\"]};color:${t[\"color.fg\"]}\">` + `${p.label ?? \"\"}</button>`",
+      "template": "(t, p)=>`<style>` + `.baobab-button{border:${t[\"size.hairline\"]} solid ${t[\"color.hairline\"]};border-radius:${t[\"radius.md\"]};min-inline-size:${t[\"size.touch\"]};color:${t[\"color.fg\"]}}` + `.baobab-button:hover{color:${t[\"color.fg-hover\"]}}` + `.baobab-button:focus-visible{outline:${t[\"size.focus-ring-width\"]} solid ${t[\"color.focus-ring\"]};` + `outline-offset:${t[\"size.focus-ring-offset\"]}}` + `</style>` + `<button type=\"button\" class=\"baobab-button\">${p.label ?? \"\"}</button>`",
       "blessingEngine": "jsr:@bounded-systems/lone@^0.1"
     },
     "blessing": {

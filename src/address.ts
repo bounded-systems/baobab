@@ -97,7 +97,11 @@ export async function address(
 
   // Default to the rendered root element. linkedom's tree-walk accessors are unreliable for
   // a fragment, but tag-name querySelector is solid — so derive the root tag from the markup.
-  const selector = blessSelector ?? rendered.match(/<\s*([a-zA-Z][\w-]*)/)?.[1];
+  // A template may lead with its scoped <style> block (the only way it can express
+  // :hover / :focus-visible); that block is never the element to bless, so skip it.
+  const selector = blessSelector ??
+    rendered.replace(/^\s*<style\b[^>]*>[\s\S]*?<\/style>/i, "")
+      .match(/<\s*([a-zA-Z][\w-]*)/)?.[1];
   const el = selector ? document.querySelector(selector) : null;
   if (!el) {
     throw new Error(

@@ -24,10 +24,17 @@ type Template = (t: Tokens, p: Props) => string;
 // 2. template — structure with token slots. Its source is hashed verbatim. The button's
 // accessible name is its text label; drop the label and lone flags it (unnamed button) —
 // the blessing, and so the address, change.
+// It emits a class plus a scoped <style> block, not an inline style="": an inline style
+// cannot express :hover or :focus-visible, so the states live in the block, and every
+// value in it is a token slot. The block is part of the rendered markup, so it is hashed.
 const button: Template = (t, p) =>
-  `<button type="button"` +
-  ` style="border-radius:${t["radius.md"]};min-inline-size:${t["size.touch"]};color:${t["color.fg"]}">` +
-  `${p.label ?? ""}</button>`;
+  `<style>` +
+  `.baobab-button{border:${t["size.hairline"]} solid ${t["color.hairline"]};border-radius:${t["radius.md"]};min-inline-size:${t["size.touch"]};color:${t["color.fg"]}}` +
+  `.baobab-button:hover{color:${t["color.fg-hover"]}}` +
+  `.baobab-button:focus-visible{outline:${t["size.focus-ring-width"]} solid ${t["color.focus-ring"]};` +
+  `outline-offset:${t["size.focus-ring-offset"]}}` +
+  `</style>` +
+  `<button type="button" class="baobab-button">${p.label ?? ""}</button>`;
 
 /** The full content-address of one rendered, blessed component instance. */
 async function address(tokens: Tokens, template: Template, props: Props) {
@@ -55,7 +62,17 @@ async function address(tokens: Tokens, template: Template, props: Props) {
 }
 
 // A pinning supplies these (inline here; in the real system, brand owns them).
-const tokens: Tokens = { "color.fg": "#0C5A42", "radius.md": "8px", "size.touch": "44px" };
+const tokens: Tokens = {
+  "color.fg": "#0C5A42",
+  "color.fg-hover": "#073D2C",
+  "color.focus-ring": "#0C5A42",
+  "color.hairline": "rgb(22 34 28 / 0.55)",
+  "radius.md": "8px",
+  "size.focus-ring-offset": "2px",
+  "size.focus-ring-width": "2px",
+  "size.hairline": "1px",
+  "size.touch": "44px",
+};
 
 const a = await address(tokens, button, { label: "Search" });
 const a2 = await address(tokens, button, { label: "Search" }); // re-run, same inputs
