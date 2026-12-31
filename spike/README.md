@@ -14,10 +14,10 @@ four ways:
 
 | variant              | address     | blessed   | findings |
 | -------------------- | ----------- | --------- | -------- |
-| labeled              | `b213a242…` | true      | 0        |
-| re-run (same inputs) | `b213a242…` | true      | 0        |
-| radius token bumped  | `65d1a7d1…` | true      | 0        |
-| label dropped        | `d9bb1588…` | **false** | 1        |
+| labeled              | `48dee07d…` | true      | 0        |
+| re-run (same inputs) | `48dee07d…` | true      | 0        |
+| radius token bumped  | `f9b5589b…` | true      | 0        |
+| label dropped        | `32630fd3…` | **false** | 1        |
 
 …which demonstrates:
 
@@ -47,8 +47,8 @@ Takes the two steps M2 deferred: **consume a real pinning** and **generalize
 deno task spike:pinning
 ```
 
-**The pinning is real, not inlined.** It loads `bdelanghe/brand`'s
-[`tokens/tokens.json`](https://github.com/bdelanghe/brand/blob/main/tokens/tokens.json)
+**The pinning is real, not inlined.** It loads `bounded-systems/brand`'s
+[`tokens/tokens.json`](https://github.com/bounded-systems/brand/blob/main/tokens/tokens.json)
 (W3C design-tokens format), pinned by commit, then:
 
 1. **resolves the W3C aliases** — `{primitive.green-700}` → `#0C5A42`,
@@ -135,3 +135,14 @@ and signed by this repo's CI" becomes a checkable fact, not an assertion.
 > workflow YAML parses. **Keyless signing cannot run locally** — it needs the
 > GitHub Actions OIDC environment (Fulcio won't issue a cert without that
 > ambient token). CI is the first real signing.
+
+### Template shape: a class plus a scoped `<style>` block
+
+Every spike template emits `<style>…</style>` followed by the control, which carries a
+class. It used to emit an inline `style=""`, and an inline style cannot express `:hover`,
+`:focus` or `:focus-visible`. The block holds the base rule and the state rules. Every value
+in it is a token slot: the state values (`color.forest-hover`, `color.focus-ring`,
+`size.focus-ring-width`, `size.focus-ring-offset`) come from `brand`, so baobab still ships
+no values. The block is part of the rendered markup, so it is in the address preimage. A
+change to a state token or a state rule moves the address. `address()` skips a leading
+`<style>` block when it picks the default element to bless.
