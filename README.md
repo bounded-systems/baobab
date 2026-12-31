@@ -27,10 +27,11 @@ It's the same split this ecosystem already runs on — structure vs. pinning:
   a pinning (brand) fills it with values. No color, no size, no font lives in baobab.
 - **Components** — baobab declares component *structure*; a pinning themes it via tokens.
 - **lone** — each component carries its expected `Blessed<T>` — its semantic/accessibility
-  contract. `lone` blesses the rendered subtree against it (consumed from JSR, pinned by
-  `deno.lock`).
-- **Component sha** — a component's identity is `hash(token-config + template + lone
-  blessing)`, signed. Accessibility compliance becomes *proven and addressable*, not
+  contract. `lone` blesses the rendered subtree against it (consumed from JSR; `deno.lock`
+  pins it in this repository but is not part of the published package).
+- **Component sha** — a component's identity is `sha256(tokens-used + template source +
+  rendered markup + lone blessing)`. `makeStatement` wraps it as an in-toto Statement;
+  signing is a separate step. Accessibility compliance becomes *proven and addressable*, not
   asserted — the same in-toto/SLSA discipline robertdelanghe.dev applies to a whole build,
   pushed down to a single component.
 
@@ -89,9 +90,10 @@ const statement = makeStatement("button@brand", a, { repo: "bdelanghe/brand" });
 | `contrastRatio(hexA, hexB)` / `relativeLuminance(hex)` | WCAG 2.x contrast math, order-independent, no dependency |
 | types | `Tokens`, `Props`, `Template`, `Finding`, `Address`, `InTotoStatement`, `PinningInfo`, `ComponentMaterials`, `ContrastPair`, `ContrastResult` |
 
-Blessing is delegated to [`jsr:@bounded-systems/lone`](https://jsr.io/@bounded-systems/lone),
-pinned by `deno.lock`. The proofs the package guarantees — **deterministic · token-sensitive ·
-blessing-sensitive** — are enforced as a CI gate (`deno task ci`).
+Blessing is delegated to [`jsr:@bounded-systems/lone`](https://jsr.io/@bounded-systems/lone).
+The proofs the package guarantees — **deterministic · token-sensitive ·
+blessing-sensitive** — are tests under `tests/`. `deno task ci` runs them, and the publish
+workflow runs that task before each release.
 
 The original spikes (`spike/component-sha.ts`, `spike/with-pinning.ts`) remain in-repo as
 worked examples (the M3 spike addresses a real component set against the `brand` pinning);
@@ -146,9 +148,10 @@ token paths pair up and what WCAG ratio each must clear:
 ### Roadmap
 
 - **0.1 — addressing utilities**: the core `address()` + tokens + in-toto.
-- **0.2 — component framework**: a first-class `Component` (template + bless target +
+- **0.2 — token-level contrast**: `checkContrast`, its CLI and the reusable workflow.
+- **next — component framework**: a first-class `Component` (template + bless target +
   token contract), component-set addressing, and the brand pinning as a consumable.
-- **0.3 — contract layer**: per-component `Blessed<T>` specs as declared contracts, so a
+- **later — contract layer**: per-component `Blessed<T>` specs as declared contracts, so a
   component declares the accessibility shape it must meet, not just the verdict it got.
 
 ## Status
