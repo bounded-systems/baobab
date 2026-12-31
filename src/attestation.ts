@@ -31,6 +31,37 @@ export interface ComponentMaterials {
   pinning?: PinningInfo;
 }
 
+/** One design-check finding (Impeccable `detect`). Rule ids only: no values. */
+export interface DesignCheckFinding {
+  /** The detector rule id, e.g. `"overused-font"`. */
+  rule: string;
+  /** The rule's category in the detector's catalog. */
+  category: "slop" | "quality";
+  /** The detector's severity for the finding. */
+  severity: string;
+}
+
+/**
+ * The advisory design-check verdict for a component (v0).
+ *
+ * It is evidence (what the check found), and it permits nothing. In v0 it is recorded
+ * next to the lone blessing but is NOT part of the address preimage, so a rule-list
+ * update cannot change a component's identity. There are no ignore lists: every
+ * finding is recorded (Bobby, 2026-12-20).
+ */
+export interface DesignCheck {
+  /** The engine of record, e.g. `"impeccable@0.1.51"`. */
+  engine: string;
+  /** sha256 of the engine binary that ran. */
+  engineDigest: { sha256: string };
+  /** sha256 of the rule catalog (`detect --list-rules --json`). */
+  rulesDigest: { sha256: string };
+  /** Every finding, unfiltered. */
+  findings: DesignCheckFinding[];
+  /** `true` when no finding remained. */
+  clean: boolean;
+}
+
 /** An in-toto Statement v1 whose subject digest is a baobab component address. */
 export interface InTotoStatement {
   _type: "https://in-toto.io/Statement/v1";
@@ -39,6 +70,8 @@ export interface InTotoStatement {
   predicate: {
     materials: ComponentMaterials;
     blessing: { blessed: boolean; findings: Finding[] };
+    /** Advisory design-check verdict; recorded, not hashed into the address (v0). */
+    designCheck?: DesignCheck;
   };
 }
 
@@ -54,11 +87,14 @@ export const BLESSING_ENGINE = "jsr:@bounded-systems/lone";
  * @param name component identity, e.g. `"button@brand"`
  * @param address the result of {@link address}
  * @param pinning optional provenance for the slotted token values
+ * @param designCheck optional advisory design-check verdict; it does not change the
+ *   subject digest
  */
 export function makeStatement(
   name: string,
   address: Address,
   pinning?: PinningInfo,
+  designCheck?: DesignCheck,
 ): InTotoStatement {
   return {
     _type: "https://in-toto.io/Statement/v1",
@@ -72,6 +108,7 @@ export function makeStatement(
         ...(pinning ? { pinning } : {}),
       },
       blessing: { blessed: address.blessed, findings: address.blessing },
+      ...(designCheck ? { designCheck } : {}),
     },
   };
 }

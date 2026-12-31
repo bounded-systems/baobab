@@ -55,6 +55,8 @@ export type { ContrastPair, ContrastResult } from "./contrast.ts";
 export { BLESSING_ENGINE, makeStatement } from "./attestation.ts";
 export type {
   ComponentMaterials,
+  DesignCheck,
+  DesignCheckFinding,
   InTotoStatement,
   PinningInfo,
 } from "./attestation.ts";
